@@ -63,21 +63,15 @@ var evaluators = map[string]func(policy.Context) (policy.Result, error){
 	"RetryDoesNotRepeatCommittedStep":   policy.EvaluateRetryDoesNotRepeatCommittedStep,
 	"QueryFilterAndCountMatch":          policy.EvaluateQueryFilterAndCountMatch,
 	"BatchReportsPartialFailure":        policy.EvaluateBatchReportsPartialFailure,
-	"AuditBelongsToTransaction": func(ctx policy.Context) (policy.Result, error) {
-		result, err := policy.EvaluateAuditBelongsToTransaction(ctx)
-		if err != nil {
-			return policy.Result{}, err
-		}
-		return result, nil
-	},
-	"AuditSequenceIsStable":          policy.EvaluateAuditSequenceIsStable,
-	"TenantBoundaryIsPreserved":      policy.EvaluateTenantBoundaryIsPreserved,
-	"ContextDeadlineIsForwarded":     policy.EvaluateContextDeadlineIsForwarded,
-	"RepositoryResultIsIsolated":     policy.EvaluateRepositoryResultIsIsolated,
-	"RecoveredMetadataIsInitialized": policy.EvaluateRecoveredMetadataIsInitialized,
-	"WorkerStopsOnCancellation":      policy.EvaluateWorkerStopsOnCancellation,
-	"ResourceReleaseIsReported":      policy.EvaluateResourceReleaseIsReported,
-	"DeploymentPriorityIsStable":     policy.EvaluateDeploymentPriorityIsStable,
+	"AuditBelongsToTransaction":         policy.EvaluateAuditBelongsToTransaction,
+	"AuditSequenceIsStable":             policy.EvaluateAuditSequenceIsStable,
+	"TenantBoundaryIsPreserved":         policy.EvaluateTenantBoundaryIsPreserved,
+	"ContextDeadlineIsForwarded":        policy.EvaluateContextDeadlineIsForwarded,
+	"RepositoryResultIsIsolated":        policy.EvaluateRepositoryResultIsIsolated,
+	"RecoveredMetadataIsInitialized":    policy.EvaluateRecoveredMetadataIsInitialized,
+	"WorkerStopsOnCancellation":         policy.EvaluateWorkerStopsOnCancellation,
+	"ResourceReleaseIsReported":         policy.EvaluateResourceReleaseIsReported,
+	"DeploymentPriorityIsStable":        policy.EvaluateDeploymentPriorityIsStable,
 }
 
 func Rules() []string {

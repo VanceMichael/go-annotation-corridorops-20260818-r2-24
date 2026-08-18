@@ -9,7 +9,7 @@ func EvaluateAuditBelongsToTransaction(ctx Context) (Result, error) {
 	if err := requireTenant(ctx, "policy.audit_transaction"); err != nil {
 		return Result{}, err
 	}
-	required := []string{"business_written", "audit_written"}
+	required := []string{"business_written", "audit_written", "same_transaction"}
 	missing := []string{}
 	for _, key := range required {
 		if !ctx.Flags[key] {
